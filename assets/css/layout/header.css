@@ -2,7 +2,7 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 1rem 7rem;
+    padding: 1rem clamp(20px, 7.78vw, 7rem);
     position: sticky;
     top: 0;
     z-index: 100;
@@ -38,4 +38,14 @@
     text-decoration: none;
     color: var(--ink2);
     font-family: var(--font-body);
+}
+
+@media (max-width: 400px) {
+    .header .gooey-nav {
+        --gn-pad: 5px;
+        --gn-gap: 2px;
+        --gn-font: 13px;
+        --gn-x: 11px;
+        --gn-y: 7px;
+    }
 }

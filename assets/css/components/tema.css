@@ -1,0 +1,14 @@
+.tema {
+  position: fixed;
+  right: 32px;
+  bottom: 32px;
+  z-index: 90;
+  filter: drop-shadow(0 10px 20px rgba(13, 22, 38, 0.28));
+}
+
+@media (max-width: 560px) {
+  .tema {
+    right: 20px;
+    bottom: 20px;
+  }
+}

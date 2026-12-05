@@ -20,11 +20,18 @@
     <link rel="stylesheet" href="assets/css/components/year.css">
     <link rel="stylesheet" href="assets/css/components/calendario.css">
     <link rel="stylesheet" href="assets/css/components/lista.css">
+    <link rel="stylesheet" href="assets/css/components/sling-button.css">
+    <link rel="stylesheet" href="assets/css/components/tema.css">
+    <link rel="stylesheet" href="assets/css/components/antigravity.css">
+    <link rel="stylesheet" href="assets/css/effects/fundo.css">
+    <script src="assets/js/core/tema.js"></script>
 
     <!-- Favicon -->
      <link rel="shortcut icon" href="assets/img/shared/favicon-calendario.png" type="image/x-icon">
 </head>
 <body>
+    <div class="fundo" id="fundo" aria-hidden="true"></div>
+
     <header class="header" id="header">
             <div class="header__title-container">
                 <h1 class="header__title">dias</h1>
@@ -33,14 +40,14 @@
 
             <nav class="header__nav" id="menu">
                 <ul class="header__nav-list">
-                    <li class="header__nav-item"><a href="#" class="header__nav-link">Calendário</a></li>
-                    <li class="header__nav-item"><a href="#" class="header__nav-link">Lista</a></li>
-                    <li class="header__nav-item"><a href="#" class="header__nav-link">Sobre os dados</a></li>
+                    <li class="header__nav-item"><a href="#inicio" class="header__nav-link">Início</a></li>
+                    <li class="header__nav-item"><a href="#calendario" class="header__nav-link">Calendário</a></li>
+                    <li class="header__nav-item"><a href="#lista" class="header__nav-link">Lista </a></li>
                 </ul>
             </nav>
     </header>
 
-    <main class="main">
+    <main class="main" id="inicio">
         <section class="hero__section">
             <div class="hero__container">
                 <h1 class="hero__title" data-aos="fade-up"><strong>
@@ -206,6 +213,8 @@
             <p class="footer__frase" data-aos="fade-up" data-aos-delay="200">Pequenas pausas também fazem parte dos grandes planos.</p>
         </div>
     </footer>
+
+    <div class="tema" id="tema"></div>
 
     <!-- Scripts -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.1/aos.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>

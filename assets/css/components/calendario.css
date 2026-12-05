@@ -137,6 +137,7 @@
 
 :is(.calendario__dia, .calendario__amostra)[data-tipo="nacional"] {
   background: var(--sun);
+  color: var(--surface-dark);
   font-weight: 700;
 }
 

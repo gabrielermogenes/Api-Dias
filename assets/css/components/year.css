@@ -1,3 +1,7 @@
+.year {
+  scroll-margin-top: 96px;
+}
+
 .year__header{
     display: flex;
     justify-content: space-between;

@@ -1,6 +1,12 @@
 import { createRoot } from 'react-dom/client';
 import GooeyNav from './GooeyNav.jsx';
 import GlideSelect from './GlideSelect.jsx';
+import SlingButton from './SlingButton.jsx';
+import Antigravity from './Antigravity.jsx';
+import { HugeiconsIcon } from '@hugeicons/react';
+import { Moon02Icon, Sun03Icon } from '@hugeicons/core-free-icons';
+
+const ICONS = { sun: Sun03Icon, moon: Moon02Icon };
 
 function mountGooeyNav(target, props = {}) {
   const nav = typeof target === 'string' ? document.querySelector(target) : target;
@@ -16,9 +22,15 @@ function mountGooeyNav(target, props = {}) {
   nav.replaceWith(container);
 
   const root = createRoot(container);
-  root.render(<GooeyNav items={items} className={nav.className} {...props} />);
+  let current = props;
+  const render = () => root.render(<GooeyNav items={items} className={nav.className} {...current} />);
+  render();
 
   return {
+    update(next = {}) {
+      current = { ...current, ...next };
+      render();
+    },
     unmount() {
       root.unmount();
       container.replaceWith(nav);
@@ -78,5 +90,55 @@ function mountGlideSelect(target, props = {}) {
   };
 }
 
+function mountSlingButton(target, props = {}) {
+  const container = typeof target === 'string' ? document.querySelector(target) : target;
+  if (!container) return null;
+
+  const root = createRoot(container);
+  let current = props;
+  const render = () => {
+    const { icon, ...rest } = current;
+    const size = rest.size ?? 56;
+    root.render(
+      <SlingButton {...rest}>
+        {ICONS[icon] ? <HugeiconsIcon icon={ICONS[icon]} size={Math.round(size * 0.4)} strokeWidth={2.2} /> : undefined}
+      </SlingButton>
+    );
+  };
+  render();
+
+  return {
+    update(next = {}) {
+      current = { ...current, ...next };
+      render();
+    },
+    unmount() {
+      root.unmount();
+    }
+  };
+}
+
+function mountAntigravity(target, props = {}) {
+  const container = typeof target === 'string' ? document.querySelector(target) : target;
+  if (!container) return null;
+
+  const root = createRoot(container);
+  let current = props;
+  const render = () => root.render(<Antigravity {...current} />);
+  render();
+
+  return {
+    update(next = {}) {
+      current = { ...current, ...next };
+      render();
+    },
+    unmount() {
+      root.unmount();
+    }
+  };
+}
+
 window.mountGooeyNav = mountGooeyNav;
 window.mountGlideSelect = mountGlideSelect;
+window.mountSlingButton = mountSlingButton;
+window.mountAntigravity = mountAntigravity;

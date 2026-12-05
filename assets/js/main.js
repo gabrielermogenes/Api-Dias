@@ -7,11 +7,18 @@ const atualizarHeader = () => header.classList.toggle('header--scrolled', window
 window.addEventListener('scroll', atualizarHeader, { passive: true })
 atualizarHeader()
 
-mountGooeyNav('#menu', {
-    initialActiveIndex: 0,
-    theme: 'light',
-    color: '#14233F',
-    colors: ['#F5B23D', '#14233F'],
+const coresDoMenu = {
+    claro: { theme: 'light', color: '#14233F', colors: ['#F5B23D', '#14233F'] },
+    escuro: { theme: 'dark', color: '#F5B23D', colors: ['#F5B23D', '#E8EDF5'] }
+}
+
+const menu = mountGooeyNav('#menu', {
+    ...coresDoMenu[temaAtual()],
+    activeIndex: 0,
+    onChange: indice => {
+        marcarItemDoMenu(indice)
+        travarMenuDuranteRolagem()
+    },
     size: 'md',
     frame: true,
     particleCount: 15,
@@ -25,15 +32,54 @@ mountGooeyNav('#menu', {
         '--gn-frame': 'var(--glass-bg)',
         '--gn-frame-edge': 'var(--glass-edge)',
         '--gn-frame-highlight': 'var(--glass-border)',
-        '--gn-frame-shadow': 'var(--glass-shadow)'
+        '--gn-frame-shadow': 'var(--glass-shadow)',
+        '--gn-ink': 'var(--ink)',
+        '--gn-muted': 'var(--muted)'
     }
 })
 
+const secoesDoMenu = ['inicio', 'calendario', 'lista'].map(id => document.getElementById(id))
+let itemDoMenu = 0
+let menuTravado = null
+
+const marcarItemDoMenu = indice => {
+    if (indice === itemDoMenu) return
+    itemDoMenu = indice
+    menu.update({ activeIndex: indice })
+}
+
+const itemPelaRolagem = () => {
+    const fimDaPagina = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2
+    if (fimDaPagina) return secoesDoMenu.length - 1
+
+    const limite = header.offsetHeight + 80
+    return secoesDoMenu.reduce((atual, secao, indice) => secao.getBoundingClientRect().top <= limite ? indice : atual, 0)
+}
+
+const travarMenuDuranteRolagem = () => {
+    clearTimeout(menuTravado)
+    menuTravado = setTimeout(() => {
+        menuTravado = null
+        marcarItemDoMenu(itemPelaRolagem())
+    }, 150)
+}
+
+const acompanharRolagem = () => {
+    if (menuTravado) {
+        travarMenuDuranteRolagem()
+        return
+    }
+    marcarItemDoMenu(itemPelaRolagem())
+}
+
+window.addEventListener('scroll', acompanharRolagem, { passive: true })
+marcarItemDoMenu(itemPelaRolagem())
+
 const glideSelectProps = {
-    accentColor: '#14233F',
+    accentColor: 'var(--ink)',
     surfaceColor: 'var(--glass-bg)',
-    highlightColor: 'rgba(20, 35, 63, 0.08)',
-    textColor: '#14233F',
+    highlightColor: 'color-mix(in srgb, var(--ink) 8%, transparent)',
+    textColor: 'var(--ink)',
     size: 'lg',
     radius: 18,
     menuWidth: 200,
@@ -48,6 +94,69 @@ const glideSelectProps = {
 
 mountGlideSelect('#country', { ...glideSelectProps, maxHeight: 320 })
 mountGlideSelect('#year', glideSelectProps)
+
+const coresDoFundo = {
+    claro: { lightMode: true, colors: ['#F5B23D', '#2D4470', '#A8650A'], opacity: 0.45 },
+    escuro: { lightMode: false, colors: ['#F5B23D', '#A9BAD6', '#5A7BC0'], opacity: 0.55 }
+}
+
+const fundo = mountAntigravity('#fundo', {
+    ...coresDoFundo[temaAtual()],
+    count: 1200,
+    magnetRadius: 9,
+    ringRadius: 7,
+    particleSize: 0.9,
+    autoAnimate: true,
+    colorMode: 'conic',
+    colorSpeed: 0.05,
+    particleShape: 'capsule',
+    particleVariance: 1,
+    fieldStrength: 10,
+    waveAmplitude: 1,
+    waveCount: 3,
+    waveSpeed: 0.4,
+    rotationSpeed: 0,
+    pulseSpeed: 3,
+    depthFactor: 1,
+    ambient: 0.25,
+    lerpSpeed: 0.05,
+    interactive: true,
+    clickBurst: true,
+    intro: true
+})
+
+const textosDoBotaoTema = () => temaAtual() === 'escuro'
+    ? { icon: 'sun', ariaLabel: 'Mudar para o tema claro' }
+    : { icon: 'moon', ariaLabel: 'Mudar para o tema escuro' }
+
+const alternarTema = () => {
+    aplicarTema(temaAtual() === 'escuro' ? 'claro' : 'escuro')
+    menu.update(coresDoMenu[temaAtual()])
+    fundo.update(coresDoFundo[temaAtual()])
+    botaoTema.update(textosDoBotaoTema())
+}
+
+const botaoTema = mountSlingButton('#tema', {
+    ...textosDoBotaoTema(),
+    onSend: alternarTema,
+    hint: 'Aperte Enter para trocar o tema, ou puxe o botão e solte.',
+    padColor: 'var(--ink)',
+    iconColor: 'var(--card)',
+    accentColor: 'var(--sun)',
+    wellColor: 'var(--card)',
+    bandColor: 'var(--muted)',
+    size: 52,
+    strokeWidth: 3,
+    armAt: 48,
+    maxPull: 160,
+    launchSpeed: 2600,
+    recoil: 0.2,
+    flight: 120,
+    particles: 14,
+    spread: 60,
+    axis: 'any',
+    tapSends: true
+})
 
 const estado = {
     pais: seletorPais.value,
