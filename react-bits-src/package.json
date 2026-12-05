@@ -1,0 +1,16 @@
+{
+  "name": "react-bits-src",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vite build && node copy-to-site.js"
+  },
+  "dependencies": {
+    "@hugeicons/core-free-icons": "^4.4.0",
+    "@hugeicons/react": "^1.1.10",
+    "@vitejs/plugin-react": "^4.7.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "vite": "^6.4.6"
+  }
+}

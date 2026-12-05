@@ -1,0 +1,256 @@
+.lista {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding-block: 96px;
+}
+
+.lista__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.lista__titulo {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.lista__legenda {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.lista__filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.lista__filtro {
+  min-height: 40px;
+  padding: 0 16px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--card);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.lista__filtro:hover:not(:disabled) {
+  border-color: var(--muted);
+}
+
+.lista__filtro:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.lista__filtro[aria-pressed="true"] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--card);
+}
+
+.lista__filtro:disabled {
+  border-color: transparent;
+  background: transparent;
+  color: var(--muted);
+  cursor: default;
+}
+
+.lista__grupos {
+  margin-top: 24px;
+}
+
+.lista__grupo {
+  scroll-margin-top: 96px;
+}
+
+.lista__grupo + .lista__grupo {
+  margin-top: 48px;
+}
+
+.lista__grupo-topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--ink);
+}
+
+.lista__grupo-nome {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.lista__grupo-contagem {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.lista__itens {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lista__item {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr) 170px 200px;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 8px;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+  transition: background-color 0.15s ease;
+}
+
+.lista__item:hover {
+  background: var(--card);
+}
+
+.lista__data {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.lista__dia {
+  font-family: var(--font-display);
+  font-size: 40px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.lista__mes {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.lista__nome {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.lista__item[data-passado] :is(.lista__dia, .lista__nome) {
+  color: var(--muted);
+}
+
+.lista__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.lista__tags:empty {
+  display: none;
+}
+
+.lista__tag {
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: var(--wk);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.lista__tag[data-tag="hoje"] {
+  background: var(--ink);
+  color: var(--card);
+}
+
+.lista__tag[data-tag="ponte"] {
+  border: 1.5px dashed var(--sun-deep);
+  background: transparent;
+  color: var(--ponte-text);
+}
+
+.lista__semana {
+  font-size: 16px;
+}
+
+.lista__semana[data-fds] {
+  font-weight: 600;
+}
+
+.lista__tipo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.lista__tipo-ponto {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+}
+
+.lista__tipo[data-tipo="nacional"] .lista__tipo-ponto {
+  background: var(--sun);
+}
+
+.lista__tipo[data-tipo="facultativo"] .lista__tipo-ponto {
+  background: var(--sun-soft);
+  box-shadow: inset 0 0 0 1px var(--sun-deep);
+}
+
+.lista__tipo[data-tipo="comemorativa"] .lista__tipo-ponto {
+  background: var(--card);
+  box-shadow: inset 0 0 0 1.5px var(--muted);
+}
+
+@media (max-width: 900px) {
+  .lista__item {
+    grid-template-columns: 76px minmax(0, 1fr);
+    align-items: start;
+    row-gap: 4px;
+  }
+
+  .lista__data {
+    grid-row: 1 / span 3;
+  }
+
+  .lista__semana,
+  .lista__tipo {
+    grid-column: 2;
+  }
+
+  .lista__data {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .lista__dia {
+    font-size: 32px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lista__filtro,
+  .lista__item {
+    transition: none;
+  }
+}

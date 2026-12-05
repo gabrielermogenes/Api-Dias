@@ -1,0 +1,51 @@
+:root {
+  --glass-bg: rgba(255, 255, 255, 0.22);
+  --glass-bg-strong: rgba(255, 255, 255, 0.55);
+  --glass-border: rgba(255, 255, 255, 0.85);
+  --glass-edge: rgba(20, 35, 63, 0.12);
+  --glass-blur: blur(20px) saturate(1.8);
+  --glass-shadow:
+    0 12px 32px -12px rgba(20, 35, 63, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+body {
+  min-height: 100vh;
+  background-color: var(--ground);
+  background-image:
+    radial-gradient(30rem 22rem at 90% 2%, color-mix(in srgb, var(--sun) 75%, transparent), transparent 62%),
+    radial-gradient(22rem 16rem at 22% 62%, color-mix(in srgb, var(--sun) 55%, transparent), transparent 62%),
+    radial-gradient(28rem 22rem at 2% 30%, color-mix(in srgb, var(--ink-2) 40%, transparent), transparent 62%),
+    radial-gradient(26rem 20rem at 65% 90%, color-mix(in srgb, var(--ink-2) 28%, transparent), transparent 62%);
+  background-attachment: fixed;
+}
+
+.header {
+  transition:
+    background-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.header--scrolled {
+  background-color: var(--glass-bg);
+  box-shadow:
+    0 1px 0 var(--glass-border),
+    0 10px 30px -18px rgba(20, 35, 63, 0.45);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+}
+
+.hero__filters--container .glide-select__trigger {
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 0 0 1px var(--glass-edge), var(--glass-shadow);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+}
+
+.hero__filters--container .glide-select__menu {
+  background: var(--glass-bg-strong);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 0 0 1px var(--glass-edge), 0 16px 40px -12px rgba(20, 35, 63, 0.35);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+}

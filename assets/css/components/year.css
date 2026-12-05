@@ -1,0 +1,23 @@
+.year__header{
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 16px;
+}
+.year__container{
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.year__title{
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--ink);
+}
+
+.year__subtitle{
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--muted);
+}

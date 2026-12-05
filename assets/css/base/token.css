@@ -1,0 +1,41 @@
+/* Aqui Fica  cor, tipo, espaço, raio */
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&family=Figtree:wght@400;500;600;700&display=swap');
+
+:root {
+  /* Cores */
+  --ink: #14233F;
+  --ink-2: #2D4470;
+  --muted: #586375;
+  --line: #DCE1E8;
+  --ground: #F3F5F8;
+  --card: #FFFFFF;
+  --wk: #E6EAF0;
+  --sun: #F5B23D;
+  --sun-soft: #FCE6B8;
+  --sun-deep: #A8650A;
+  --ponte-text: #7A4A06;
+  --muted-on-dark: #C9D3E3;
+
+  /* Fontes */
+  --font-display: 'Bricolage Grotesque', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-body: 'Figtree', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--ink);
+}
+
+.main{
+    min-height: 100vh;
+    padding-inline: 10em;
+}
+
+h1, h2, h3, .disp {
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
+}
+
+html {
+  scroll-behavior: smooth;
+}
